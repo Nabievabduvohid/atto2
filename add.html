@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Karta qo‘shish — ATTO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-[#0b1a5a] via-[#1f2e78] to-[#0a0f2b] text-white">
+    <div class="mx-auto max-w-sm px-4 pt-6">
+      <a href="index.html" class="inline-flex items-center gap-2 text-white/80 hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Orqaga
+      </a>
+      <h2 class="mt-4 text-2xl font-semibold">Karta qo‘shish</h2>
+      <p class="mt-1 text-sm text-white/70">16 xonali kartu raqamini kiriting.</p>
+
+      <div class="mt-6 rounded-2xl bg-white/10 p-4 backdrop-blur">
+        <input id="cardNumber" type="text" inputmode="numeric" placeholder="8600 1234 5678 9012"
+          class="w-full rounded-xl bg-black/20 px-4 py-3 text-lg tracking-widest placeholder:text-white/40 outline-none focus:ring-2 focus:ring-indigo-400" />
+        <button id="saveBtn" class="mt-4 w-full rounded-xl bg-emerald-600 py-3 font-semibold shadow-lg shadow-emerald-900/30 hover:bg-emerald-500 active:scale-[0.98]">
+          Saqlash
+        </button>
+      </div>
+    </div>
+
+    <script>
+      function onlyDigits(v){return v.replace(/\D/g,'');}
+      function maskCard(v){
+        const d = onlyDigits(v).slice(0,16);
+        const groups = d.match(/.{1,4}/g) || [];
+        return groups.join(' ');
+      }
+
+      const input = document.getElementById('cardNumber');
+      input.addEventListener('input', (e)=>{
+        const pos = e.target.selectionStart;
+        e.target.value = maskCard(e.target.value);
+        e.target.setSelectionRange(pos, pos);
+      });
+
+      document.getElementById('saveBtn').addEventListener('click', ()=>{
+        const digits = onlyDigits(input.value);
+        const cardRegex = /^\d{16}$/;
+        if(cardRegex.test(digits)){
+          localStorage.setItem('userCard', digits);
+          location.href = 'index.html';
+        } else {
+          alert("Karta raqami 16 ta raqamdan iborat bo‘lishi kerak.");
+        }
+      });
+    </script>
+  </body>
+</html>

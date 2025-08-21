@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>QR to‘lov — ATTO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-[#0b1a5a] via-[#1f2e78] to-[#0a0f2b] text-white">
+    <div class="mx-auto max-w-sm px-4 pt-6">
+      <a href="index.html" class="inline-flex items-center gap-2 text-white/80 hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Orqaga
+      </a>
+      <h2 class="mt-4 text-2xl font-semibold">QR to‘lov</h2>
+      <p class="text-sm text-white/80">Kamerani QR-kodga qarating.</p>
+
+      <div id="reader" class="mt-6 w-full overflow-hidden rounded-2xl bg-black/30 p-2"></div>
+      <div id="result" class="mt-4"></div>
+
+      <button id="cancelBtn" class="mt-6 w-full rounded-xl bg-white/10 px-4 py-3 font-medium backdrop-blur hover:bg-white/20">
+        Bekor qilish
+      </button>
+    </div>
+
+    <script>
+      const readerElemId = "reader";
+      const scanner = new Html5Qrcode(readerElemId);
+
+      function onScanSuccess(msg){
+        const now = new Date();
+        const time = now.toLocaleTimeString('uz-UZ', {hour: '2-digit', minute: '2-digit'});
+        document.getElementById("result").innerHTML =
+          '<div class="rounded-xl bg-emerald-600 px-4 py-3">To\'lov qabul qilindi: 1 700 so\'m<br/><span class="text-sm opacity-90">Vaqt: '+time+'</span></div>';
+        scanner.stop();
+      }
+
+      function onScanError(_err){ /* silent */ }
+
+      scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: 250 }, onScanSuccess, onScanError)
+      .catch(err => alert("Kamerani ochib bo‘lmadi: " + err));
+
+      document.getElementById('cancelBtn').addEventListener('click', ()=>{
+        scanner.stop().finally(()=>{
+          document.getElementById('result').innerHTML = "Skaner bekor qilindi.";
+          document.getElementById('reader').innerHTML = "";
+          location.href = 'index.html';
+        });
+      });
+    </script>
+  </body>
+</html>

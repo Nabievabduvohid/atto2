@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Hisobni to‘ldirish — ATTO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-[#0b1a5a] via-[#1f2e78] to-[#0a0f2b] text-white">
+    <div class="mx-auto max-w-sm px-4 pt-6">
+      <a href="index.html" class="inline-flex items-center gap-2 text-white/80 hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Orqaga
+      </a>
+      <h2 class="mt-4 text-2xl font-semibold">Karta hisobini to‘ldirish</h2>
+
+      <div class="mt-6 rounded-2xl bg-white/10 p-4 backdrop-blur">
+        <label class="text-sm text-white/70">Telefon raqam</label>
+        <input id="phone" type="tel" inputmode="numeric" placeholder="+998 90 123 45 67"
+          class="mt-2 w-full rounded-xl bg-black/20 px-4 py-3 text-lg tracking-wider placeholder:text-white/40 outline-none focus:ring-2 focus:ring-indigo-400" />
+
+        <label class="mt-4 block text-sm text-white/70">Mablag‘ (UZS)</label>
+        <input id="amount" type="number" min="0" step="100" placeholder="50 000"
+          class="mt-2 w-full rounded-xl bg-black/20 px-4 py-3 text-lg placeholder:text-white/40 outline-none focus:ring-2 focus:ring-indigo-400" />
+
+        <button id="payBtn" class="mt-4 w-full rounded-xl bg-indigo-600 py-3 font-semibold shadow-lg shadow-indigo-900/30 hover:bg-indigo-500 active:scale-[0.98]">
+          To‘lash
+        </button>
+      </div>
+    </div>
+
+    <script>
+      function cleanPhone(v){ return v.replace(/\D/g,''); }
+      document.getElementById('payBtn').addEventListener('click', ()=>{
+        const phone = cleanPhone(document.getElementById('phone').value);
+        const amount = parseInt(document.getElementById('amount').value || '0', 10);
+        const uzb = /^998\d{9}$/;
+        if(!uzb.test(phone) || amount <= 0){
+          alert("Iltimos to‘g‘ri telefon raqami (+998 ...) va mablag‘ kiriting.");
+          return;
+        }
+        // Aggregate balance with previous value
+        const prev = parseInt(localStorage.getItem('narh') || '0', 10);
+        const now = prev + amount;
+        localStorage.setItem('narh', String(now));
+        location.href = 'index.html';
+      });
+    </script>
+  </body>
+</html>

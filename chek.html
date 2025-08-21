@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To‘lov Cheki</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d1d6d;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .receipt {
+      background: #1a2f9a;
+      padding: 20px;
+      border-radius: 15px;
+      width: 350px;
+      text-align: center;
+    }
+    .qr {
+      margin: 15px 0;
+    }
+    .info {
+      text-align: left;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .main-btn { background: #28a745; color: white; }
+    .pdf-btn { background: #ffc107; color: black; }
+  </style>
+</head>
+<body>
+  <div id="receipt" class="receipt">
+    <p style="color:#00ff88; font-weight:bold;">To‘lov muvaffaqiyatli amalga oshirildi</p>
+    <h3 id="dateTime"></h3>
+    <div class="qr" id="qrcode"></div>
+
+    <div class="info">
+      <div class="row"><span>Chek raqami</span><span id="checkId"></span></div>
+      <div class="row"><span>To‘langan</span><span id="amount"></span></div>
+      <div class="row"><span>Sayohat sanasi</span><span id="travelDate"></span></div>
+      <div class="row"><span>Yo‘nalish</span><span id="route"></span></div>
+      <div class="row"><span>Dav. raqami</span><span id="bus"></span></div>
+    </div>
+
+    <button class="main-btn" onclick="window.location.href='index.html'">Asosiy oynaga qaytish</button>
+    <button class="pdf-btn" onclick="downloadPDF()">PDF yuklab olish</button>
+  </div>
+
+  <script>
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Sana va vaqt
+    const now = new Date();
+    document.getElementById("dateTime").innerText = 
+      now.toLocaleDateString("uz-UZ") + " " + now.toLocaleTimeString("uz-UZ", {hour: '2-digit', minute: '2-digit'});
+
+    document.getElementById("travelDate").innerText = now.toLocaleDateString("uz-UZ");
+
+    // Random chek va yo'nalish
+    document.getElementById("checkId").innerText = randomInt(1000000, 9999999);
+    document.getElementById("amount").innerText = randomInt(1500, 4000) + " UZS";
+    document.getElementById("route").innerText = "Маршрут № " + randomInt(1, 50);
+    document.getElementById("bus").innerText = "01/" + randomInt(100, 999) + " LKA";
+
+    // QR kod
+    new QRCode(document.getElementById("qrcode"), {
+      text: "CheckID:" + document.getElementById("checkId").innerText,
+      width: 150,
+      height: 150
+    });
+
+    // PDF yuklab olish
+    async function downloadPDF() {
+      const receipt = document.getElementById("receipt");
+      const canvas = await html2canvas(receipt);
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jspdf.jsPDF();
+      pdf.addImage(imgData, "PNG", 10, 10, 190, 0);
+      pdf.save("check.pdf");
+    }
+  </script>
+</body>
+</html>

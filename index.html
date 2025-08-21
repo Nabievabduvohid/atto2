@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>ATTO — Transport</title>
+    <meta name="theme-color" content="#111827" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* iOS-like safe-area padding */
+      :root { --sat: env(safe-area-inset-top); --sab: env(safe-area-inset-bottom); }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-[#0b1a5a] via-[#1f2e78] to-[#0a0f2b] text-white selection:bg-white/20">
+    <div class="mx-auto max-w-sm px-4 pb-[calc(72px+var(--sab))] pt-[calc(16px+var(--sat))]">
+      <!-- Status / Top -->
+      <header class="flex items-center justify-between text-xs text-white/80">
+        <span class="time tabular-nums">--:--</span>
+        <span class="rounded-full bg-white/10 px-2 py-0.5">LTE 📶</span>
+      </header>
+
+      <h1 class="mt-4 text-2xl font-semibold tracking-tight">Transport</h1>
+
+      <!-- Balance Card -->
+      <section class="relative mt-5 overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 p-5 shadow-2xl">
+        <div class="flex items-center justify-between opacity-90">
+          <div class="uppercase tracking-widest text-sm font-medium">atto</div>
+          <div class="rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold">ATTO</div>
+        </div>
+
+        <div class="mt-4 text-4xl font-bold leading-none">
+          <span class="balance tabular-nums">0</span> <small class="text-base align-top">UZS</small>
+        </div>
+
+        <p class="card-number mt-3 text-sm opacity-80">Karta mavjud emas</p>
+
+        <a href="add.html" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2 font-semibold backdrop-blur transition hover:bg-white/25 active:scale-[0.98] add-card-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          Karta qo‘shish
+        </a>
+
+        <div class="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full bg-white/20 blur-2xl"></div>
+      </section>
+
+      <!-- Quick services -->
+      <section class="mt-6 grid grid-cols-3 gap-3">
+        <button class="group rounded-2xl bg-white/10 p-3 text-center backdrop-blur transition hover:bg-white/20">
+          <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0-3.866 3-7 7-7m0 0v4m0-4h-4M6 13a4 4 0 108 0 4 4 0 00-8 0z" />
+            </svg>
+          </div>
+          <div class="mt-2 text-xs opacity-90">FacePay</div>
+          <div class="text-[11px] text-emerald-300/90">Faollashtirish</div>
+        </button>
+
+        <button class="group rounded-2xl bg-white/10 p-3 text-center backdrop-blur transition hover:bg-white/20">
+          <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v8m4-4H8" />
+            </svg>
+          </div>
+          <div class="mt-2 text-xs opacity-90">PalmPay</div>
+          <div class="text-[11px] text-emerald-300/90">Faollashtirish</div>
+        </button>
+
+        <a href="nextPage.html" class="group rounded-2xl bg-white/10 p-3 text-center backdrop-blur transition hover:bg-white/20">
+          <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h16v16H4z M8 8h8v8H8z"/>
+            </svg>
+          </div>
+          <div class="mt-2 text-xs opacity-90">QR to‘lov</div>
+          <div class="text-[11px] text-white/70">Avtobus, metro</div>
+        </a>
+      </section>
+
+      <!-- Actions -->
+      <section class="mt-4 grid grid-cols-2 gap-3">
+        <button id="topupBtn" class="rounded-2xl bg-indigo-600 px-4 py-3 font-medium shadow-lg shadow-indigo-900/30 transition hover:bg-indigo-500 active:scale-[0.98]">
+          Karta hisobini to‘ldirish
+        </button>
+        <button class="rounded-2xl bg-emerald-600 px-4 py-3 font-medium shadow-lg shadow-emerald-900/30 transition hover:bg-emerald-500 active:scale-[0.98]">
+          Tarif sotib olish
+        </button>
+      </section>
+
+      <!-- NFC -->
+      <section class="mt-3 grid grid-cols-2 gap-3">
+        <button class="rounded-2xl bg-white/10 px-4 py-3 text-left backdrop-blur transition hover:bg-white/20">
+          <div class="font-medium">NFC to‘lov</div>
+          <div class="text-xs opacity-80">Faqat metro</div>
+        </button>
+        <button class="rounded-2xl bg-white/10 px-4 py-3 text-left backdrop-blur transition hover:bg-white/20">
+          <div class="font-medium">Sayr tarixi</div>
+          <div class="text-xs opacity-80">Tez kunda</div>
+        </button>
+      </section>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-sm rounded-t-2xl bg-black/40 p-2 pb-[calc(10px+var(--sab))] backdrop-blur">
+      <div class="grid grid-cols-4 gap-2">
+        <a class="flex flex-col items-center rounded-xl bg-white/10 p-2 text-xs font-medium" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M4 10v10h16V10"/></svg>
+          Asosiy
+        </a>
+        <a class="flex flex-col items-center rounded-xl p-2 text-xs opacity-80" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8M8 11h8M8 15h6"/></svg>
+          Sayr
+        </a>
+        <a class="flex flex-col items-center rounded-xl p-2 text-xs opacity-80" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Transport
+        </a>
+        <a class="flex flex-col items-center rounded-xl p-2 text-xs opacity-80" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Menyu
+        </a>
+      </div>
+    </nav>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
